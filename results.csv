@@ -1,0 +1,7 @@
+level,solver,solved,nodes,seconds
+easy,backtracking,True,200,0.0018
+easy,csp_mrv,True,49,0.0125
+medium,backtracking,True,4208,0.0263
+medium,csp_mrv,True,51,0.0121
+hard,backtracking,True,8969,0.0543
+hard,csp_mrv,True,217,0.0586
