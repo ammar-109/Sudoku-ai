@@ -1,7 +1,7 @@
 import sys
 import time
 
-from sudoku.backtracking import solve
+from sudoku import backtracking, csp
 from sudoku.board import parse, show
 
 SAMPLE = ("530070000600195000098000060800060003400803001"
@@ -15,14 +15,18 @@ def main():
         print(error)
         return
     print("Puzzle:\n" + show(grid))
-    start = time.perf_counter()
-    solution, nodes = solve(grid)
-    seconds = time.perf_counter() - start
+    results = []
+    for name, solver in (("Backtracking", backtracking), ("CSP + MRV", csp)):
+        start = time.perf_counter()
+        solution, nodes = solver.solve(grid)
+        results.append((name, nodes, time.perf_counter() - start))
     if solution is None:
         print("\nNo solution (puzzle breaks the rules or is impossible).")
         return
     print("\nSolution:\n" + show(solution))
-    print(f"\nNodes tried: {nodes}  Time: {seconds:.4f}s")
+    print("\nComparison:")
+    for name, nodes, seconds in results:
+        print(f"{name:<14} nodes: {nodes:<8} time: {seconds:.4f}s")
 
 
 if __name__ == "__main__":
