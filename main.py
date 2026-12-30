@@ -3,6 +3,7 @@ import time
 
 from sudoku import backtracking, csp
 from sudoku.board import parse, show
+from sudoku.hints import get_hint
 
 SAMPLE = ("530070000600195000098000060800060003400803001"
           "700020006060000280000419005000080079")
@@ -15,6 +16,10 @@ def main():
         print(error)
         return
     print("Puzzle:\n" + show(grid))
+    hint = get_hint(grid)
+    if hint:
+        row, col, num, reason = hint
+        print(f"\nHint: row {row + 1}, column {col + 1} = {num}\nWhy: {reason}")
     results = []
     for name, solver in (("Backtracking", backtracking), ("CSP + MRV", csp)):
         start = time.perf_counter()
